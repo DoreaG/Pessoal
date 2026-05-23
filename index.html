@@ -1,0 +1,2533 @@
+<%@ Page Language="C#" AutoEventWireup="true" %>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Hospedagem — SGS</title>
+
+    <!-- Google Fonts: Barlow -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           1. DESIGN SYSTEM — VARIÁVEIS GLOBAIS (SGS PREMIUM V4.0)
+           ===================================================================== */
+        :root {
+            /* Paleta SGS Corporativa */
+            --sgs-orange: #EE7203;
+            --sgs-orange-hover: #D46100;
+            --sgs-orange-light: rgba(238, 114, 3, 0.08);
+            --sgs-orange-glow: rgba(238, 114, 3, 0.15);
+            --sgs-dark: #1A1A2E;
+            --sgs-dark-light: #2A2A3E;
+            --sgs-dark-border: #33334A;
+            --sgs-white: #FFFFFF;
+
+            /* Mesh Gradient de Alta Sofisticação */
+            --sgs-bg-mesh:
+                radial-gradient(at 0% 0%, rgba(238, 114, 3, 0.04) 0px, transparent 50%),
+                radial-gradient(at 98% 2%, rgba(26, 26, 46, 0.03) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(238, 114, 3, 0.025) 0px, transparent 50%),
+                #F7F8FC;
+
+            /* Tipografia */
+            --sgs-text: #1E293B;
+            --sgs-text-secondary: #64748B;
+            --sgs-border: #E2E8F0;
+            --sgs-border-hover: #CBD5E1;
+            --sgs-input-bg: #F8FAFC;
+
+            /* Feedback */
+            --sgs-error: #EF4444;
+            --sgs-success: #10B981;
+            --sgs-success-bg: rgba(16, 185, 129, 0.08);
+            --sgs-warning: #F59E0B;
+            --sgs-info: #3B82F6;
+
+            /* Bordas arredondadas premium (20px) */
+            --radius-xl: 20px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+
+            /* Sombras ambiente suaves */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-md: 0 12px 30px -10px rgba(0,0,0,0.05), 0 4px 10px -5px rgba(0,0,0,0.025);
+            --shadow-lg: 0 25px 50px -12px rgba(0,0,0,0.07), 0 8px 20px -8px rgba(0,0,0,0.03);
+            --shadow-glow: 0 15px 35px -5px rgba(238, 114, 3, 0.18);
+
+            /* Transição cubic-bezier premium */
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: all 0.35s var(--ease);
+        }
+
+        /* =====================================================================
+           2. RESET & GLOBAL
+           ===================================================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--sgs-bg-mesh);
+            color: var(--sgs-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            letter-spacing: -0.1px;
+        }
+
+        /* Scrollbar elegante */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.02); }
+        ::-webkit-scrollbar-thumb { background: var(--sgs-border-hover); border-radius: 50px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--sgs-orange); }
+
+        .hidden { display: none !important; }
+
+        /* =====================================================================
+           3. HEADER CORPORATIVO
+           ===================================================================== */
+        .sgs-header {
+            background: var(--sgs-dark);
+            color: var(--sgs-white);
+            padding: 1.4rem 2.5rem;
+            position: relative;
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+
+        .sgs-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--sgs-orange), #F59E0B, var(--sgs-orange));
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sgs-logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .sgs-logo-icon {
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            width: 52px; height: 52px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: -1.2px;
+            box-shadow: 0 6px 16px rgba(238,114,3,0.35);
+            animation: bounceIn 0.8s var(--ease) forwards;
+        }
+
+        .sgs-logo-text { display: flex; flex-direction: column; }
+
+        .sgs-logo-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            line-height: 1.1;
+        }
+
+        .sgs-logo-subtitle {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            margin-top: 1px;
+        }
+
+        /* Badge RGG Lab */
+        .sgs-header-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            color: var(--sgs-white);
+            text-decoration: none;
+        }
+
+        .sgs-header-badge:hover {
+            background: rgba(238,114,3,0.1);
+            border-color: rgba(238,114,3,0.35);
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================================
+           4. MAIN CONTAINER & SELETOR DE FLUXO (CARDS)
+           ===================================================================== */
+        .sgs-main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .sgs-section-title {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 0.5rem auto;
+        }
+
+        .sgs-section-title h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--sgs-dark);
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .sgs-section-title p {
+            color: var(--sgs-text-secondary);
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .sgs-selector-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .sgs-selector-card {
+            background: var(--sgs-white);
+            border: 1px solid var(--sgs-border);
+            border-radius: var(--radius-xl);
+            padding: 2.2rem 2rem;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sgs-selector-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 0;
+            background: var(--sgs-orange);
+            transition: var(--transition);
+        }
+
+        .sgs-selector-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--sgs-border-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .sgs-selector-card.active {
+            border-color: var(--sgs-orange);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .sgs-selector-card.active::after { height: 4px; }
+
+        .sgs-selector-card.active .card-icon-wrapper {
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(238,114,3,0.3);
+        }
+
+        .card-icon-wrapper {
+            width: 74px; height: 74px;
+            border-radius: 50%;
+            background: #F1F5F9;
+            color: var(--sgs-dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.4rem;
+            transition: var(--transition);
+        }
+
+        .card-icon-wrapper svg { width: 34px; height: 34px; fill: currentColor; }
+
+        .sgs-selector-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--sgs-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .sgs-selector-card p {
+            font-size: 0.95rem;
+            color: var(--sgs-text-secondary);
+            line-height: 1.5;
+            font-weight: 500;
+            max-width: 280px;
+        }
+
+        .active-badge {
+            position: absolute;
+            top: 1.25rem; right: 1.25rem;
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: var(--transition);
+            box-shadow: 0 3px 8px rgba(238,114,3,0.4);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .sgs-selector-card.active .active-badge { opacity: 1; transform: scale(1); }
+
+        /* =====================================================================
+           5. FORMULÁRIO (GLASSMORPHISM REFINADO)
+           ===================================================================== */
+        .sgs-form-container {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .sgs-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--sgs-dark);
+            border-left: 5px solid var(--sgs-orange);
+            padding-left: 0.9rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: -0.2px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 1.75rem;
+            column-gap: 2rem;
+        }
+
+        .form-full-width { grid-column: span 2; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--sgs-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: var(--transition);
+        }
+
+        .form-group:focus-within .form-label { color: var(--sgs-orange); }
+
+        .form-label span { color: var(--sgs-orange); margin-left: 0.2rem; }
+
+        .form-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border: 1px solid var(--sgs-border);
+            background-color: var(--sgs-input-bg);
+            color: var(--sgs-text);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--sgs-orange);
+            background-color: var(--sgs-white);
+            box-shadow: 0 0 0 4px rgba(238,114,3,0.12);
+        }
+
+        .form-input.input-error {
+            border-color: var(--sgs-error);
+            background-color: rgba(239,68,68,0.02);
+        }
+
+        .form-input.input-error:focus {
+            box-shadow: 0 0 0 4px rgba(239,68,68,0.12);
+        }
+
+        .error-message {
+            color: var(--sgs-error);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.3rem;
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.5;
+        }
+
+        /* =====================================================================
+           6. AUTOCOMPLETE COMBOBOX
+           ===================================================================== */
+        .combobox-container { position: relative; width: 100%; }
+
+        .combobox-input { padding-right: 2.75rem; }
+
+        .combobox-toggle-btn {
+            position: absolute;
+            right: 0.85rem;
+            background: none;
+            border: none;
+            color: var(--sgs-text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .combobox-toggle-btn:hover {
+            color: var(--sgs-orange);
+            background: rgba(0,0,0,0.02);
+        }
+
+        .combobox-toggle-btn svg {
+            width: 20px; height: 20px;
+            fill: currentColor;
+            transition: transform 0.3s var(--ease);
+        }
+
+        .combobox-container.open .combobox-toggle-btn svg { transform: rotate(180deg); }
+
+        .combobox-dropdown {
+            position: absolute;
+            top: 100%; left: 0;
+            width: 100%;
+            max-height: 240px;
+            overflow-y: auto;
+            background: var(--sgs-white);
+            border: 1px solid var(--sgs-border);
+            border-radius: var(--radius-md);
+            margin-top: 6px;
+            box-shadow: var(--shadow-lg);
+            z-index: 50;
+            animation: slideDown 0.3s var(--ease);
+        }
+
+        .combobox-option {
+            padding: 0.8rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--sgs-text);
+        }
+
+        .combobox-option:hover,
+        .combobox-option.highlighted {
+            background-color: var(--sgs-orange-light);
+            color: var(--sgs-orange);
+            padding-left: 1.4rem;
+        }
+
+        .combobox-option.selected {
+            background-color: var(--sgs-orange);
+            color: var(--sgs-white);
+        }
+
+        .combobox-no-results {
+            padding: 0.8rem 1.2rem;
+            font-size: 0.9rem;
+            color: var(--sgs-text-secondary);
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* =====================================================================
+           7. BOTÃO SUBMIT & LOADING
+           ===================================================================== */
+        .btn-submit {
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 1.1rem 2.2rem;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 18px rgba(238,114,3,0.3);
+            width: 100%;
+            margin-top: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            background: var(--sgs-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(238,114,3,0.4);
+        }
+
+        .btn-submit:disabled {
+            background: #94A3B8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .spinner {
+            width: 22px; height: 22px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--sgs-white);
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        /* =====================================================================
+           8. FOOTER CORPORATIVO (3 PAINÉIS)
+           ===================================================================== */
+        .sgs-footer {
+            background: var(--sgs-dark);
+            color: var(--sgs-white);
+            padding: 1.75rem 2.5rem;
+            margin-top: auto;
+            border-top: 1px solid var(--sgs-dark-border);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: #A0AEC0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-developed-by {
+            font-size: 0.9rem;
+            color: #A0AEC0;
+            font-weight: 500;
+        }
+
+        .highlight-lab {
+            color: var(--sgs-orange);
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .footer-developed-by strong {
+            color: var(--sgs-white);
+            font-weight: 600;
+        }
+
+        .footer-buttons-group {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .btn-panel {
+            background: transparent;
+            border: 1.5px solid var(--sgs-orange);
+            color: var(--sgs-orange);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.95rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .btn-panel:hover {
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            box-shadow: 0 4px 12px rgba(238,114,3,0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-panel svg { width: 15px; height: 15px; fill: currentColor; }
+
+        /* =====================================================================
+           9. STATUS BADGES OFICIAIS
+           ===================================================================== */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .status-badge.aguardando-cotacao {
+            background: rgba(59,130,246,0.1);
+            color: #2563EB;
+        }
+
+        .status-badge.aguardando-aprovacao {
+            background: rgba(245,158,11,0.1);
+            color: #D97706;
+        }
+
+        .status-badge.aguardando-emissao {
+            background: rgba(139,92,246,0.1);
+            color: #7C3AED;
+        }
+
+        .status-badge.emitido {
+            background: var(--sgs-success-bg);
+            color: var(--sgs-success);
+        }
+
+        .status-select {
+            padding: 0.35rem 0.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--sgs-border);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            outline: none;
+            background: var(--sgs-input-bg);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .status-select:focus { border-color: var(--sgs-orange); }
+
+        /* =====================================================================
+           10. MODAIS — SISTEMA GENÉRICO
+           ===================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(15,23,42,0.45);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .modal-container {
+            background: var(--sgs-white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            transform: scale(0.93);
+            transition: transform 0.4s var(--ease);
+        }
+
+        .modal-overlay.open .modal-container { transform: scale(1); }
+
+        .modal-header {
+            background: var(--sgs-dark);
+            color: var(--sgs-white);
+            padding: 1.3rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .modal-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 3px;
+            background: var(--sgs-orange);
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: -0.2px;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--sgs-white);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .modal-body { padding: 2rem 1.75rem; }
+
+        .modal-footer {
+            padding: 1.1rem 1.75rem;
+            background: #F8FAFC;
+            border-top: 1px solid var(--sgs-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.85rem;
+        }
+
+        /* Botões de Modal */
+        .btn-modal-cancel {
+            background: transparent;
+            border: 1.5px solid var(--sgs-border);
+            color: var(--sgs-text-secondary);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-modal-cancel:hover {
+            background: #F1F5F9;
+            border-color: var(--sgs-border-hover);
+        }
+
+        .btn-modal-confirm {
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(238,114,3,0.25);
+        }
+
+        .btn-modal-confirm:hover {
+            background: var(--sgs-orange-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Senha: wrapper + olhinho */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .password-input { width: 100%; padding-right: 3rem !important; }
+
+        .password-toggle-btn {
+            position: absolute;
+            right: 0.85rem;
+            background: none;
+            border: none;
+            color: var(--sgs-text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .password-toggle-btn:hover { color: var(--sgs-orange); background: rgba(0,0,0,0.02); }
+        .password-toggle-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+        /* =====================================================================
+           11. PAINÉIS WIDE (COORDENADOR + BACKOFFICE)
+           ===================================================================== */
+        .modal-container.wide-panel {
+            max-width: 1100px;
+            height: 88vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-container.wide-panel .modal-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        /* Dashboard wrapper */
+        .dashboard-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            background: #F8FAFC;
+            padding: 1.5rem;
+            overflow: hidden;
+            gap: 1.25rem;
+        }
+
+        /* Barra de Filtros */
+        .filter-bar {
+            background: var(--sgs-white);
+            border: 1px solid var(--sgs-border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .filter-bar-coord { grid-template-columns: 1.5fr 1fr 1fr 1fr auto; }
+        .filter-bar-backoffice { grid-template-columns: 1.5fr 1fr 1fr 1fr auto; }
+
+        .filter-bar .form-group { gap: 0.25rem; }
+        .filter-bar .form-label { font-size: 0.75rem; }
+        .filter-bar .form-input { padding: 0.6rem 0.85rem; font-size: 0.85rem; }
+
+        .btn-excel {
+            background: #10B981;
+            color: var(--sgs-white);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 0.7rem 1.2rem;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(16,185,129,0.2);
+            height: 38px;
+            white-space: nowrap;
+        }
+
+        .btn-excel:hover { background: #059669; transform: translateY(-1px); }
+        .btn-excel svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* Tabela genérica */
+        .table-wrapper {
+            background: var(--sgs-white);
+            border: 1px solid var(--sgs-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            flex: 1;
+            overflow: auto;
+            min-height: 200px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th {
+            background: #F1F5F9;
+            padding: 0.9rem 1.15rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--sgs-text-secondary);
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--sgs-border);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .data-table td {
+            padding: 0.85rem 1.15rem;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--sgs-dark-light);
+        }
+
+        .data-table tr:hover { background-color: rgba(0,0,0,0.01); }
+
+        .empty-row td {
+            text-align: center;
+            color: var(--sgs-text-secondary);
+            font-style: italic;
+            padding: 2.5rem !important;
+        }
+
+        /* =====================================================================
+           12. PAINEL ADM (SIDEBAR + TABS + CRUD)
+           ===================================================================== */
+        .modal-container.adm-panel {
+            max-width: 1050px;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-container.adm-panel .modal-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .adm-tabs-sidebar {
+            width: 230px;
+            background: var(--sgs-dark);
+            border-right: 1px solid var(--sgs-dark-border);
+            display: flex;
+            flex-direction: column;
+            padding: 1.25rem 0;
+        }
+
+        .adm-tab-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            transition: var(--transition);
+            text-align: left;
+            position: relative;
+            width: 100%;
+        }
+
+        .adm-tab-btn::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 0; height: 100%;
+            background: var(--sgs-orange);
+            border-radius: 0 50px 50px 0;
+            transition: var(--transition);
+        }
+
+        .adm-tab-btn:hover { color: var(--sgs-white); background: rgba(255,255,255,0.04); }
+        .adm-tab-btn.active { color: var(--sgs-white); background: rgba(255,255,255,0.06); }
+        .adm-tab-btn.active::before { width: 4px; }
+        .adm-tab-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .adm-tabs-content {
+            flex: 1;
+            padding: 2.2rem;
+            overflow-y: auto;
+            background: #F8FAFC;
+        }
+
+        .tab-pane {
+            display: none;
+            flex-direction: column;
+            gap: 1.75rem;
+            height: 100%;
+        }
+
+        .tab-pane.active { display: flex; }
+
+        .tab-pane-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--sgs-dark);
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.3px;
+        }
+
+        .tab-pane-subtitle {
+            font-size: 0.95rem;
+            color: var(--sgs-text-secondary);
+            font-weight: 500;
+        }
+
+        .crud-form-inline {
+            display: flex;
+            gap: 0.85rem;
+            background: var(--sgs-white);
+            padding: 1.1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--sgs-border);
+        }
+
+        .crud-form-inline input { flex: 1; }
+
+        .btn-action {
+            background: var(--sgs-orange);
+            color: var(--sgs-white);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1.4rem;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(238,114,3,0.2);
+            white-space: nowrap;
+        }
+
+        .btn-action:hover { background: var(--sgs-orange-hover); transform: translateY(-1px); }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--sgs-error);
+            cursor: pointer;
+            padding: 0.35rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-delete:hover { background-color: rgba(239,68,68,0.08); color: #DC2626; }
+        .btn-delete svg { width: 19px; height: 19px; fill: currentColor; }
+
+        .webhook-card {
+            background: var(--sgs-white);
+            border: 1px solid var(--sgs-border);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        /* =====================================================================
+           13. MODAL DE HISTÓRIA (SEM NEGRITOS)
+           ===================================================================== */
+        .history-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background: radial-gradient(at 0% 0%, rgba(238,114,3,0.05) 0px, transparent 50%), #FFFFFF;
+        }
+
+        .history-card-body p {
+            font-size: 1rem;
+            color: var(--sgs-text-secondary);
+            line-height: 1.75;
+            font-weight: 400;
+        }
+
+        /* =====================================================================
+           14. SUCCESS MODAL
+           ===================================================================== */
+        .success-icon-container {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--sgs-success-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem auto;
+        }
+
+        .success-icon-container svg { width: 42px; height: 42px; fill: var(--sgs-success); }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--sgs-dark);
+            text-align: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .success-message {
+            font-size: 0.95rem;
+            color: var(--sgs-text-secondary);
+            text-align: center;
+            line-height: 1.65;
+            font-weight: 500;
+        }
+
+        /* =====================================================================
+           15. ANIMAÇÕES
+           ===================================================================== */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.4); }
+            50% { opacity: 1; transform: scale(1.04); }
+            75% { transform: scale(0.96); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in { animation: fadeIn 0.35s ease forwards; }
+
+        /* =====================================================================
+           16. RESPONSIVIDADE
+           ===================================================================== */
+        @media (max-width: 992px) {
+            .filter-bar-coord,
+            .filter-bar-backoffice {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 1rem;
+            }
+            .btn-excel { grid-column: span 2; justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1.25rem; text-align: center; }
+            .sgs-logo-section { flex-direction: column; gap: 0.6rem; }
+            .sgs-selector-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+            .form-grid { grid-template-columns: 1fr; row-gap: 1.5rem; }
+            .form-full-width { grid-column: span 1; }
+            .sgs-form-container { padding: 2rem 1.5rem; }
+
+            .modal-container.wide-panel,
+            .modal-container.adm-panel { height: 95vh; }
+
+            .modal-container.wide-panel .modal-body,
+            .modal-container.adm-panel .modal-body { flex-direction: column; }
+
+            .adm-tabs-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--sgs-dark-border);
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.5rem;
+            }
+
+            .adm-tab-btn { padding: 0.85rem 1.25rem; white-space: nowrap; }
+
+            .adm-tab-btn.active::before {
+                left: 0; bottom: 0; top: auto;
+                height: 3px; width: 100%;
+            }
+
+            .crud-form-inline { flex-direction: column; }
+
+            .footer-container { flex-direction: column; text-align: center; gap: 1.5rem; }
+            .footer-text { justify-content: center; }
+            .footer-buttons-group { flex-direction: column; width: 100%; }
+            .btn-panel { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server" class="hidden">
+        <!-- runat server para compatibilidade ASPX/SharePoint -->
+    </form>
+
+    <!-- =================================================================
+       HEADER CORPORATIVO
+       ================================================================= -->
+    <header class="sgs-header">
+        <div class="header-container">
+            <div class="sgs-logo-section">
+                <div class="sgs-logo-icon">SGS</div>
+                <div class="sgs-logo-text">
+                    <span class="sgs-logo-title">SGS Portal</span>
+                    <span class="sgs-logo-subtitle">Formulário de hospedagem</span>
+                </div>
+            </div>
+
+            <div class="sgs-header-badge" title="RGG Innovation Lab" onclick="openModal('modalHistory')">
+                <svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:var(--sgs-orange);filter:drop-shadow(0 0 3px var(--sgs-orange));">
+                    <path d="M13.13 22.19L11.5 19H9.42L7.06 21.36C6.77 21.65 6.3 21.49 6.22 21.08L5.19 15.93C3.59 13.97 2.92 11.23 3.59 8.35C4.6 4 8.3 1.12 12.67 1C17 .88 20.88 3.84 21.84 8.16C22.61 11.64 21.6 15 19.58 17.38L18.42 21.4C18.3 21.81 17.82 21.93 17.54 21.62L15.33 19.15H13.13V22.19ZM12 6C10.9 6 10 6.9 10 8S10.9 10 12 10 14 9.1 14 8 13.1 6 12 6Z"/>
+                </svg>
+                <span>Conheça o RGG Innovation Lab</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================
+       CONTEÚDO PRINCIPAL
+       ================================================================= -->
+    <main class="sgs-main">
+
+        <div class="sgs-section-title">
+            <h1>O que você deseja fazer hoje?</h1>
+            <p>Selecione uma das opções abaixo para carregar o respectivo formulário.</p>
+        </div>
+
+        <!-- Cards Seletores -->
+        <div class="sgs-selector-grid">
+            <div class="sgs-selector-card active" id="cardHospedagem" onclick="switchFlow('hospedagem')">
+                <div class="active-badge">✓</div>
+                <div class="card-icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>
+                </div>
+                <h3>Solicitação de Hospedagem</h3>
+                <p>Reserve hotel, pousada ou alojamento para viagens a serviço nas subestações.</p>
+            </div>
+
+            <div class="sgs-selector-card" id="cardCancelamento" onclick="switchFlow('cancelamento')">
+                <div class="active-badge">✓</div>
+                <div class="card-icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm-2-7H7v-2h10v2z"/></svg>
+                </div>
+                <h3>Pedido de Cancelamento</h3>
+                <p>Solicite o cancelamento de uma reserva de hospedagem já efetuada.</p>
+            </div>
+        </div>
+
+        <!-- =============================================================
+           FORMULÁRIO DINÂMICO
+           ============================================================= -->
+        <div class="sgs-form-container">
+            <form id="sgsForm" class="sgs-form" onsubmit="submitForm(event)" novalidate>
+
+                <h2 class="form-section-title" id="flowTitle">
+                    <svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:var(--sgs-orange);"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <span>Dados da Hospedagem</span>
+                </h2>
+
+                <div class="form-grid">
+
+                    <!-- CAMPO: Nome -->
+                    <div class="form-group" id="groupNome">
+                        <label class="form-label" for="txtNome">Nome Completo do Colaborador <span>*</span></label>
+                        <div class="combobox-container" id="comboNomeContainer">
+                            <div class="form-input-wrapper">
+                                <input type="text" id="txtNome" class="form-input combobox-input" placeholder="Digite para buscar..." autocomplete="off">
+                                <button type="button" class="combobox-toggle-btn" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+                            </div>
+                            <div class="combobox-dropdown hidden"></div>
+                        </div>
+                        <span class="error-message" id="error-txtNome">Selecione ou digite um colaborador.</span>
+                    </div>
+
+                    <!-- CAMPO: Telefone -->
+                    <div class="form-group" id="groupTelefone">
+                        <label class="form-label" for="txtTelefone">Telefone de Contato <span>*</span></label>
+                        <div class="form-input-wrapper">
+                            <input type="text" id="txtTelefone" class="form-input" placeholder="(11) 99999-0000" maxlength="15" autocomplete="off">
+                        </div>
+                        <span class="error-message" id="error-txtTelefone">Insira um telefone no formato (11) 99999-0000.</span>
+                    </div>
+
+                    <!-- CAMPO: Coordenador -->
+                    <div class="form-group" id="groupCoordenador">
+                        <label class="form-label" for="txtCoordenador">Coordenador / Supervisor Responsável <span>*</span></label>
+                        <div class="combobox-container" id="comboCoordenadorContainer">
+                            <div class="form-input-wrapper">
+                                <input type="text" id="txtCoordenador" class="form-input combobox-input" placeholder="Digite para buscar..." autocomplete="off">
+                                <button type="button" class="combobox-toggle-btn" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+                            </div>
+                            <div class="combobox-dropdown hidden"></div>
+                        </div>
+                        <span class="error-message" id="error-txtCoordenador">Selecione ou informe o coordenador.</span>
+                    </div>
+
+                    <!-- CAMPO: Regional -->
+                    <div class="form-group" id="groupRegional">
+                        <label class="form-label" for="txtRegional">Regional <span>*</span></label>
+                        <div class="combobox-container" id="comboRegionalContainer">
+                            <div class="form-input-wrapper">
+                                <input type="text" id="txtRegional" class="form-input combobox-input" placeholder="Digite para buscar..." autocomplete="off">
+                                <button type="button" class="combobox-toggle-btn" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+                            </div>
+                            <div class="combobox-dropdown hidden"></div>
+                        </div>
+                        <span class="error-message" id="error-txtRegional">Selecione ou informe a regional.</span>
+                    </div>
+
+                    <!-- CAMPOS EXCLUSIVOS: HOSPEDAGEM -->
+                    <div class="form-group flow-hospedagem-only" id="groupCidade">
+                        <label class="form-label" for="txtCidade">Cidade de Destino <span>*</span></label>
+                        <div class="form-input-wrapper">
+                            <input type="text" id="txtCidade" class="form-input" placeholder="Ex: SÃO PAULO" autocomplete="off">
+                        </div>
+                        <span class="error-message" id="error-txtCidade">Informe a cidade de destino.</span>
+                    </div>
+
+                    <div class="form-group flow-hospedagem-only" id="groupSubestacao">
+                        <label class="form-label" for="txtSubestacao">Subestação de Atendimento <span>*</span></label>
+                        <div class="form-input-wrapper">
+                            <input type="text" id="txtSubestacao" class="form-input" placeholder="Ex: SE PIRITUBA" autocomplete="off">
+                        </div>
+                        <span class="error-message" id="error-txtSubestacao">Informe a subestação.</span>
+                    </div>
+
+                    <div class="form-group flow-hospedagem-only" id="groupCheckIn">
+                        <label class="form-label" for="txtCheckIn">Data de Check-in <span>*</span></label>
+                        <div class="form-input-wrapper">
+                            <input type="date" id="txtCheckIn" class="form-input">
+                        </div>
+                        <span class="error-message" id="error-txtCheckIn">Selecione uma data de check-in válida.</span>
+                    </div>
+
+                    <div class="form-group flow-hospedagem-only" id="groupCheckOut">
+                        <label class="form-label" for="txtCheckOut">Data de Check-out <span>*</span></label>
+                        <div class="form-input-wrapper">
+                            <input type="date" id="txtCheckOut" class="form-input">
+                        </div>
+                        <span class="error-message" id="error-txtCheckOut">O check-out deve ser posterior ao check-in.</span>
+                    </div>
+
+                    <div class="form-group form-full-width flow-hospedagem-only" id="groupObs">
+                        <label class="form-label" for="txtObs">Observações / Sugestões</label>
+                        <textarea id="txtObs" class="form-input" placeholder="Preferência de hotel, restrições alimentares ou detalhes específicos..."></textarea>
+                    </div>
+
+                    <!-- CAMPOS EXCLUSIVOS: CANCELAMENTO -->
+                    <div class="form-group form-full-width flow-cancelamento-only hidden" id="groupOS">
+                        <label class="form-label" for="txtOS">Número da Ordem de Serviço (OS) <span>*</span></label>
+                        <div class="form-input-wrapper">
+                            <input type="text" id="txtOS" class="form-input" placeholder="Ex: OS-12345" autocomplete="off">
+                        </div>
+                        <span class="error-message" id="error-txtOS">Informe o número da OS.</span>
+                    </div>
+
+                    <div class="form-group form-full-width flow-cancelamento-only hidden" id="groupMotivo">
+                        <label class="form-label" for="txtMotivo">Motivo do Cancelamento <span>*</span></label>
+                        <textarea id="txtMotivo" class="form-input" placeholder="Descreva o motivo do cancelamento..."></textarea>
+                        <span class="error-message" id="error-txtMotivo">Informe o motivo do cancelamento.</span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmitForm">
+                    <span class="spinner" id="submitSpinner"></span>
+                    <span id="btnSubmitText">Enviar Solicitação</span>
+                </button>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- =================================================================
+       FOOTER CORPORATIVO — TRIPLO PAINEL
+       ================================================================= -->
+    <footer class="sgs-footer">
+        <div class="footer-container">
+            <div class="footer-text">
+                <span>&copy; 2026 SGS.</span>
+                <span>•</span>
+                <span class="footer-developed-by">
+                    Desenvolvido por <span class="highlight-lab">RGG Innovation Lab</span> | <strong>Rogerio Tirolla</strong> • <strong>Guilherme Dorea</strong> • <strong>Guilherme Prudencio</strong>
+                </span>
+            </div>
+
+            <div class="footer-buttons-group">
+                <button class="btn-panel" onclick="openPasswordModal('coordinator')">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Painel Coordenador
+                </button>
+                <button class="btn-panel" onclick="openPasswordModal('backoffice')">
+                    <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                    Painel Backoffice
+                </button>
+                <button class="btn-panel" onclick="openPasswordModal('admin')">
+                    <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                    Painel ADM
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+       MODAL 1: HISTÓRIA RGG INNOVATION LAB
+       ================================================================= -->
+    <div class="modal-overlay" id="modalHistory">
+        <div class="modal-container" style="max-width:560px;">
+            <div class="modal-header">
+                <span class="modal-title">
+                    <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--sgs-orange);filter:drop-shadow(0 0 3px var(--sgs-orange));">
+                        <path d="M13.13 22.19L11.5 19H9.42L7.06 21.36C6.77 21.65 6.3 21.49 6.22 21.08L5.19 15.93C3.59 13.97 2.92 11.23 3.59 8.35C4.6 4 8.3 1.12 12.67 1C17 .88 20.88 3.84 21.84 8.16C22.61 11.64 21.6 15 19.58 17.38L18.42 21.4C18.3 21.81 17.82 21.93 17.54 21.62L15.33 19.15H13.13V22.19ZM12 6C10.9 6 10 6.9 10 8S10.9 10 12 10 14 9.1 14 8 13.1 6 12 6Z"/>
+                    </svg>
+                    RGG Innovation Lab
+                </span>
+                <button class="modal-close-btn" onclick="closeModal('modalHistory')">&times;</button>
+            </div>
+            <div class="modal-body history-card-body">
+                <p>
+                    A semente do RGG Innovation Lab foi plantada quando Rogério Tirolla, Guilherme Dórea e Guilherme Prudêncio se conheceram na SGS. Identificaram que o futuro da eficiência estava na transformação digital. O Lab nasceu para trazer inovação disruptiva, unindo ambiente corporativo e tecnologia de ponta para otimizar processos e transformar dados em decisões estratégicas.
+                </p>
+            </div>
+            <div class="modal-footer" style="background:none;">
+                <button class="btn-modal-confirm" onclick="closeModal('modalHistory')">Concluído</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       MODAL 2: AUTENTICAÇÃO (SENHA GENÉRICA)
+       ================================================================= -->
+    <div class="modal-overlay" id="modalPassword">
+        <div class="modal-container">
+            <div class="modal-header">
+                <span class="modal-title" id="passwordModalTitle">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--sgs-orange);"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                    Acesso Restrito
+                </span>
+                <button class="modal-close-btn" onclick="closeModal('modalPassword')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="txtPanelPassword">Senha de Acesso</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="txtPanelPassword" class="form-input password-input" placeholder="Digite a senha corporativa..." onkeydown="if(event.key==='Enter'){event.preventDefault();verifyPanelPassword();}">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('txtPanelPassword')" tabindex="-1">
+                            <svg class="eye-open hidden" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                            <svg class="eye-closed" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>
+                        </button>
+                    </div>
+                    <span class="error-message" id="error-txtPanelPassword">Senha incorreta. Acesso negado.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" onclick="closeModal('modalPassword')">Cancelar</button>
+                <button class="btn-modal-confirm" onclick="verifyPanelPassword()">Acessar Painel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       MODAL 3: PAINEL DO COORDENADOR (SOMENTE LEITURA)
+       ================================================================= -->
+    <div class="modal-overlay" id="modalCoordinator">
+        <div class="modal-container wide-panel">
+            <div class="modal-header">
+                <span class="modal-title">
+                    <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--sgs-orange);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    Painel de Gestão do Coordenador
+                </span>
+                <button class="modal-close-btn" onclick="closeModal('modalCoordinator')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-wrapper">
+                    <div class="filter-bar filter-bar-coord">
+                        <div class="form-group">
+                            <label class="form-label" for="filterCoordSub">Subestação</label>
+                            <input type="text" id="filterCoordSub" class="form-input" placeholder="Buscar subestação..." oninput="renderCoordPanel()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filterCoordStatus">Status</label>
+                            <select id="filterCoordStatus" class="form-input" style="padding:0.6rem 0.85rem;" onchange="renderCoordPanel()">
+                                <option value="TODOS">Todos</option>
+                                <option value="Aguardando Cotação">Aguardando Cotação</option>
+                                <option value="Aguardando Aprovação">Aguardando Aprovação</option>
+                                <option value="Aguardando Emissão">Aguardando Emissão</option>
+                                <option value="Emitido">Emitido</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filterCoordDateI">Data Inicial</label>
+                            <input type="date" id="filterCoordDateI" class="form-input" onchange="renderCoordPanel()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filterCoordDateF">Data Final</label>
+                            <input type="date" id="filterCoordDateF" class="form-input" onchange="renderCoordPanel()">
+                        </div>
+                        <button class="btn-excel" onclick="exportCSV('coord')">
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                            Exportar Relatório Gerencial
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="tableCoord">
+                            <thead>
+                                <tr>
+                                    <th>Data Envio</th>
+                                    <th>Colaborador</th>
+                                    <th>Fluxo</th>
+                                    <th>Coordenador</th>
+                                    <th>Regional</th>
+                                    <th>Destino / OS</th>
+                                    <th>Detalhes</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-confirm" onclick="closeModal('modalCoordinator')">Fechar Painel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       MODAL 4: PAINEL BACKOFFICE (EDIÇÃO DE STATUS)
+       ================================================================= -->
+    <div class="modal-overlay" id="modalBackoffice">
+        <div class="modal-container wide-panel">
+            <div class="modal-header">
+                <span class="modal-title">
+                    <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--sgs-orange);"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                    Painel Backoffice — Execução Logística
+                </span>
+                <button class="modal-close-btn" onclick="closeModal('modalBackoffice')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-wrapper">
+                    <div class="filter-bar filter-bar-backoffice">
+                        <div class="form-group">
+                            <label class="form-label" for="filterBOSub">Subestação</label>
+                            <input type="text" id="filterBOSub" class="form-input" placeholder="Buscar subestação..." oninput="renderBackofficePanel()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filterBOStatus">Status</label>
+                            <select id="filterBOStatus" class="form-input" style="padding:0.6rem 0.85rem;" onchange="renderBackofficePanel()">
+                                <option value="TODOS">Todos</option>
+                                <option value="Aguardando Cotação">Aguardando Cotação</option>
+                                <option value="Aguardando Aprovação">Aguardando Aprovação</option>
+                                <option value="Aguardando Emissão">Aguardando Emissão</option>
+                                <option value="Emitido">Emitido</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filterBODateI">Data Inicial</label>
+                            <input type="date" id="filterBODateI" class="form-input" onchange="renderBackofficePanel()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filterBODateF">Data Final</label>
+                            <input type="date" id="filterBODateF" class="form-input" onchange="renderBackofficePanel()">
+                        </div>
+                        <button class="btn-excel" onclick="exportCSV('backoffice')">
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                            Exportar CSV
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="tableBackoffice">
+                            <thead>
+                                <tr>
+                                    <th>Data Envio</th>
+                                    <th>Colaborador</th>
+                                    <th>Fluxo</th>
+                                    <th>Coordenador</th>
+                                    <th>Regional</th>
+                                    <th>Destino / OS</th>
+                                    <th>Detalhes</th>
+                                    <th style="width:180px;text-align:center;">Alterar Status</th>
+                                    <th>Status Atual</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-confirm" onclick="closeModal('modalBackoffice')">Fechar Painel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       MODAL 5: PAINEL ADMINISTRATIVO (CRUD + WEBHOOK)
+       ================================================================= -->
+    <div class="modal-overlay" id="modalAdmin">
+        <div class="modal-container adm-panel">
+            <div class="modal-header">
+                <span class="modal-title">
+                    <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--sgs-orange);"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                    Painel Administrativo SGS
+                </span>
+                <button class="modal-close-btn" onclick="closeModal('modalAdmin')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <aside class="adm-tabs-sidebar">
+                    <button class="adm-tab-btn active" onclick="switchAdminTab('tabColaboradores', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        Colaboradores
+                    </button>
+                    <button class="adm-tab-btn" onclick="switchAdminTab('tabCoordenadores', this)">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        Coordenadores
+                    </button>
+                    <button class="adm-tab-btn" onclick="switchAdminTab('tabRegionais', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Regionais
+                    </button>
+                    <button class="adm-tab-btn" onclick="switchAdminTab('tabWebhook', this)">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                        Webhook
+                    </button>
+                </aside>
+
+                <div class="adm-tabs-content">
+                    <!-- TAB: Colaboradores -->
+                    <div class="tab-pane active" id="tabColaboradores">
+                        <div>
+                            <h3 class="tab-pane-title">Gerenciar Colaboradores</h3>
+                            <p class="tab-pane-subtitle">Cadastre ou remova nomes da lista de autocomplete do formulário.</p>
+                        </div>
+                        <div class="crud-form-inline">
+                            <input type="text" id="txtNewColaborador" class="form-input" placeholder="Nome Completo do Colaborador...">
+                            <button class="btn-action" onclick="addItem('sgs_colaboradores','txtNewColaborador','tableColaboradores')">
+                                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                Adicionar
+                            </button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="tableColaboradores">
+                                <thead><tr><th>Nome</th><th style="width:80px;text-align:center;">Ações</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Coordenadores -->
+                    <div class="tab-pane" id="tabCoordenadores">
+                        <div>
+                            <h3 class="tab-pane-title">Gerenciar Coordenadores / Supervisores</h3>
+                            <p class="tab-pane-subtitle">Gerencie os nomes dos Coordenadores/Supervisores listados no formulário.</p>
+                        </div>
+                        <div class="crud-form-inline">
+                            <input type="text" id="txtNewCoordenador" class="form-input" placeholder="Nome do Coordenador/Supervisor...">
+                            <button class="btn-action" onclick="addItem('sgs_coordenadores','txtNewCoordenador','tableCoordenadores')">
+                                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                Adicionar
+                            </button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="tableCoordenadores">
+                                <thead><tr><th>Nome</th><th style="width:80px;text-align:center;">Ações</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Regionais -->
+                    <div class="tab-pane" id="tabRegionais">
+                        <div>
+                            <h3 class="tab-pane-title">Gerenciar Regionais</h3>
+                            <p class="tab-pane-subtitle">Gerencie a lista de Regionais disponíveis no formulário.</p>
+                        </div>
+                        <div class="crud-form-inline">
+                            <input type="text" id="txtNewRegional" class="form-input" placeholder="Ex: Regional Sudeste (RSE)...">
+                            <button class="btn-action" onclick="addItem('sgs_regionais','txtNewRegional','tableRegionais')">
+                                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                Adicionar
+                            </button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="tableRegionais">
+                                <thead><tr><th>Regional</th><th style="width:80px;text-align:center;">Ações</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Webhook -->
+                    <div class="tab-pane" id="tabWebhook">
+                        <div>
+                            <h3 class="tab-pane-title">Configurar Power Automate</h3>
+                            <p class="tab-pane-subtitle">Insira o endereço do webhook HTTP criado no fluxo do Power Automate.</p>
+                        </div>
+                        <div class="webhook-card">
+                            <div class="form-group">
+                                <label class="form-label" for="txtWebhookUrl">URL do Webhook (POST)</label>
+                                <input type="url" id="txtWebhookUrl" class="form-input" placeholder="https://prod-XX.brazilsouth.logic.azure.com:443/workflows/..." autocomplete="off">
+                            </div>
+                            <button class="btn-action" style="align-self:flex-start;padding:0.85rem 1.75rem;" onclick="saveWebhookUrl()">
+                                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+                                Salvar Configurações
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-confirm" onclick="closeModal('modalAdmin')">Fechar Painel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       MODAL 6: SUCESSO
+       ================================================================= -->
+    <div class="modal-overlay" id="modalSuccess">
+        <div class="modal-container" style="max-width:480px;">
+            <div class="modal-header" style="background:var(--sgs-success);">
+                <span class="modal-title" style="color:#fff;">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#fff;"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                    Sucesso
+                </span>
+                <button class="modal-close-btn" onclick="closeModal('modalSuccess')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align:center;padding:2.5rem 2rem;">
+                <div class="success-icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                </div>
+                <h3 class="success-title" id="successTitle">Solicitação Enviada!</h3>
+                <p class="success-message" id="successMessage">Sua solicitação foi processada com sucesso.</p>
+            </div>
+            <div class="modal-footer" style="justify-content:center;">
+                <button class="btn-modal-confirm" onclick="closeModal('modalSuccess')" style="padding:0.7rem 2.5rem;">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+       JAVASCRIPT — LÓGICA COMPLETA DO SISTEMA
+       ================================================================= -->
+    <script>
+    /* =================================================================
+       1. BANCO DE DADOS LOCAL (LOCALSTORAGE) & SEED
+       ================================================================= */
+
+    const OFFICIAL_STATUSES = [
+        'Aguardando Cotação',
+        'Aguardando Aprovação',
+        'Aguardando Emissão',
+        'Emitido'
+    ];
+
+    const defaultColaboradores = [
+        "Guilherme Dorêa", "Carlos Eduardo Silva", "Mariana Alvarenga Santos",
+        "Roberto Carlos Barbosa", "Fernanda Pires Oliveira", "Juliana Custódio Neves",
+        "Paulo Henrique Faria"
+    ];
+
+    const defaultCoordenadores = [
+        "Marcos Aurélio Lima", "Beatriz Mendes Rocha",
+        "Rodrigo Pires Nogueira", "Alessandra Souza Almeida"
+    ];
+
+    const defaultRegionais = [
+        "Regional São Paulo (RSP)", "Regional Campinas (RCP)",
+        "Regional Vale do Paraíba (RVP)", "Regional Baixada Santista (RBS)",
+        "Regional Ribeirão Preto (RRP)"
+    ];
+
+    const seedSubmissions = [
+        {
+            Fluxo: "Solicitação de Hospedagem",
+            NomeColaborador: "Carlos Eduardo Silva",
+            Telefone: "(11) 98822-1100",
+            CoordenadorSupervisor: "Marcos Aurélio Lima",
+            Regional: "Regional São Paulo (RSP)",
+            Cidade: "CAMPINAS", Subestacao: "SE ANHANGUERA",
+            CheckIn: "2026-05-24", CheckOut: "2026-05-28",
+            Observacao: "Quarto duplo silencioso.",
+            DataHoraEnvio: "22/05/2026 14:30:15",
+            Status: "Aguardando Aprovação"
+        },
+        {
+            Fluxo: "Pedido de Cancelamento",
+            NomeColaborador: "Mariana Alvarenga Santos",
+            Telefone: "(11) 99112-2233",
+            CoordenadorSupervisor: "Beatriz Mendes Rocha",
+            Regional: "Regional Campinas (RCP)",
+            OrdemServico: "OS-88219",
+            MotivoCancelamento: "Desmobilização de equipe técnica na base.",
+            DataHoraEnvio: "20/05/2026 09:15:22",
+            Status: "Emitido"
+        },
+        {
+            Fluxo: "Solicitação de Hospedagem",
+            NomeColaborador: "Guilherme Dorêa",
+            Telefone: "(11) 97766-5544",
+            CoordenadorSupervisor: "Rodrigo Pires Nogueira",
+            Regional: "Regional Vale do Paraíba (RVP)",
+            Cidade: "SÃO PAULO", Subestacao: "SE PIRITUBA",
+            CheckIn: "2026-06-01", CheckOut: "2026-06-05",
+            Observacao: "Nenhuma restrição.",
+            DataHoraEnvio: "21/05/2026 18:45:00",
+            Status: "Aguardando Cotação"
+        }
+    ];
+
+    // Inicializa LocalStorage com seed
+    if (!localStorage.getItem('sgs_colaboradores')) localStorage.setItem('sgs_colaboradores', JSON.stringify(defaultColaboradores));
+    if (!localStorage.getItem('sgs_coordenadores')) localStorage.setItem('sgs_coordenadores', JSON.stringify(defaultCoordenadores));
+    if (!localStorage.getItem('sgs_regionais')) localStorage.setItem('sgs_regionais', JSON.stringify(defaultRegionais));
+    if (!localStorage.getItem('sgs_submissions')) localStorage.setItem('sgs_submissions', JSON.stringify(seedSubmissions));
+
+    // Estado global
+    let activeFlow = 'hospedagem';
+    let comboNomeInstance, comboCoordenadorInstance, comboRegionalInstance;
+    let passwordTarget = 'coordinator';
+    let filteredListCoord = [];
+    let filteredListBO = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setupDateConstraints();
+        setupIntegrityListeners();
+        initializeComboboxes();
+
+        const savedWebhook = localStorage.getItem('sgs_webhook_url');
+        if (savedWebhook) document.getElementById('txtWebhookUrl').value = savedWebhook;
+    });
+
+    /* =================================================================
+       2. COMPONENTE AUTOCOMPLETE COMBOBOX
+       ================================================================= */
+    class SGSCombobox {
+        constructor(containerId, storageKey) {
+            this.container = document.getElementById(containerId);
+            this.storageKey = storageKey;
+            this.input = this.container.querySelector('.combobox-input');
+            this.toggleBtn = this.container.querySelector('.combobox-toggle-btn');
+            this.dropdown = this.container.querySelector('.combobox-dropdown');
+            this.items = [];
+            this.selectedIndex = -1;
+            this.isOpen = false;
+            this.init();
+        }
+
+        loadItems() {
+            const data = localStorage.getItem(this.storageKey);
+            this.items = data ? JSON.parse(data) : [];
+            this.items.sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+        }
+
+        init() {
+            this.loadItems();
+
+            this.input.addEventListener('focus', () => { this.open(); this.filterOptions(); });
+            this.input.addEventListener('input', () => { this.open(); this.filterOptions(); });
+
+            this.toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (this.isOpen) { this.close(); }
+                else { this.input.focus(); this.open(); this.renderOptions(this.items); }
+            });
+
+            this.input.addEventListener('keydown', (e) => {
+                const options = this.dropdown.querySelectorAll('.combobox-option');
+                if (!options.length) return;
+
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault(); this.open();
+                    this.selectedIndex = (this.selectedIndex + 1) % options.length;
+                    this.highlightOption(options);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault(); this.open();
+                    this.selectedIndex = (this.selectedIndex - 1 + options.length) % options.length;
+                    this.highlightOption(options);
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (this.selectedIndex >= 0 && this.selectedIndex < options.length) this.selectOption(options[this.selectedIndex]);
+                    else if (options.length > 0) this.selectOption(options[0]);
+                } else if (e.key === 'Escape') { this.close(); }
+            });
+
+            document.addEventListener('click', (e) => { if (!this.container.contains(e.target)) this.close(); });
+        }
+
+        open() {
+            this.loadItems();
+            this.container.classList.add('open');
+            this.dropdown.classList.remove('hidden');
+            this.isOpen = true;
+        }
+
+        close() {
+            this.container.classList.remove('open');
+            this.dropdown.classList.add('hidden');
+            this.isOpen = false;
+            this.selectedIndex = -1;
+        }
+
+        renderOptions(filteredItems) {
+            this.dropdown.innerHTML = '';
+            if (!filteredItems.length) {
+                const d = document.createElement('div');
+                d.className = 'combobox-no-results';
+                d.textContent = 'Nenhum resultado encontrado';
+                this.dropdown.appendChild(d);
+                return;
+            }
+            filteredItems.forEach(item => {
+                const opt = document.createElement('div');
+                opt.className = 'combobox-option';
+                opt.textContent = item;
+                opt.dataset.value = item;
+                if (this.input.value.trim() === item) opt.classList.add('selected');
+                opt.addEventListener('click', () => this.selectOption(opt));
+                this.dropdown.appendChild(opt);
+            });
+        }
+
+        filterOptions() {
+            const q = this.input.value.toLowerCase().trim();
+            this.renderOptions(this.items.filter(i => i.toLowerCase().includes(q)));
+            this.selectedIndex = -1;
+        }
+
+        highlightOption(options) {
+            options.forEach(o => o.classList.remove('highlighted'));
+            if (this.selectedIndex >= 0) {
+                options[this.selectedIndex].classList.add('highlighted');
+                options[this.selectedIndex].scrollIntoView({ block: 'nearest' });
+            }
+        }
+
+        selectOption(el) {
+            this.input.value = el.dataset.value;
+            this.input.dispatchEvent(new Event('input', { bubbles: true }));
+            this.close();
+        }
+
+        refresh() { this.loadItems(); }
+    }
+
+    function initializeComboboxes() {
+        comboNomeInstance = new SGSCombobox('comboNomeContainer', 'sgs_colaboradores');
+        comboCoordenadorInstance = new SGSCombobox('comboCoordenadorContainer', 'sgs_coordenadores');
+        comboRegionalInstance = new SGSCombobox('comboRegionalContainer', 'sgs_regionais');
+    }
+
+    /* =================================================================
+       3. SWITCH DE FLUXO & REGRAS DE INTEGRIDADE
+       ================================================================= */
+    function switchFlow(flow) {
+        if (activeFlow === flow) return;
+        activeFlow = flow;
+
+        document.querySelectorAll('.sgs-selector-card').forEach(c => c.classList.remove('active'));
+        if (flow === 'hospedagem') {
+            document.getElementById('cardHospedagem').classList.add('active');
+            document.getElementById('flowTitle').querySelector('span').textContent = 'Dados da Hospedagem';
+            document.getElementById('btnSubmitText').textContent = 'Enviar Solicitação';
+            document.querySelectorAll('.flow-cancelamento-only').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.flow-hospedagem-only').forEach(el => el.classList.remove('hidden'));
+        } else {
+            document.getElementById('cardCancelamento').classList.add('active');
+            document.getElementById('flowTitle').querySelector('span').textContent = 'Cancelamento de Hospedagem';
+            document.getElementById('btnSubmitText').textContent = 'Solicitar Cancelamento';
+            document.querySelectorAll('.flow-hospedagem-only').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.flow-cancelamento-only').forEach(el => el.classList.remove('hidden'));
+        }
+        clearFormErrors();
+    }
+
+    function setupDateConstraints() {
+        const ci = document.getElementById('txtCheckIn');
+        const co = document.getElementById('txtCheckOut');
+        const today = new Date();
+        const ts = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+        ci.min = ts; co.min = ts;
+
+        ci.addEventListener('change', () => {
+            if (ci.value) {
+                const nd = new Date(ci.value + 'T00:00:00');
+                nd.setDate(nd.getDate() + 1);
+                const nds = `${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')}-${String(nd.getDate()).padStart(2,'0')}`;
+                co.min = nds;
+                if (co.value && co.value < nds) co.value = '';
+            } else { co.min = ts; }
+        });
+    }
+
+    function setupIntegrityListeners() {
+        const txtCidade = document.getElementById('txtCidade');
+        const txtSubestacao = document.getElementById('txtSubestacao');
+        const txtTelefone = document.getElementById('txtTelefone');
+
+        txtCidade.addEventListener('blur', function() { this.value = this.value.toUpperCase().trim(); });
+        txtSubestacao.addEventListener('blur', function() { this.value = this.value.toUpperCase().trim(); });
+
+        txtTelefone.addEventListener('input', function() {
+            let x = this.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+            if (!x[2]) this.value = x[1];
+            else this.value = '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+        });
+
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() { if (this.classList.contains('input-error')) hideError(this.id); });
+        });
+    }
+
+    /* =================================================================
+       4. VALIDAÇÕES
+       ================================================================= */
+    function showError(id, msg) {
+        const el = document.getElementById(id);
+        const sp = document.getElementById('error-' + id);
+        if (el) el.classList.add('input-error');
+        if (sp) { if (msg) sp.textContent = msg; sp.style.display = 'block'; }
+    }
+
+    function hideError(id) {
+        const el = document.getElementById(id);
+        const sp = document.getElementById('error-' + id);
+        if (el) el.classList.remove('input-error');
+        if (sp) sp.style.display = 'none';
+    }
+
+    function clearFormErrors() {
+        document.querySelectorAll('.form-input').forEach(i => i.classList.remove('input-error'));
+        document.querySelectorAll('.error-message').forEach(e => e.style.display = 'none');
+    }
+
+    function validateForm() {
+        let ok = true;
+        clearFormErrors();
+
+        if (!document.getElementById('txtNome').value.trim()) { showError('txtNome'); ok = false; }
+
+        const phone = document.getElementById('txtTelefone').value.replace(/\D/g, '');
+        if (phone.length !== 11) { showError('txtTelefone'); ok = false; }
+
+        if (!document.getElementById('txtCoordenador').value.trim()) { showError('txtCoordenador'); ok = false; }
+        if (!document.getElementById('txtRegional').value.trim()) { showError('txtRegional'); ok = false; }
+
+        if (activeFlow === 'hospedagem') {
+            if (!document.getElementById('txtCidade').value.trim()) { showError('txtCidade'); ok = false; }
+            if (!document.getElementById('txtSubestacao').value.trim()) { showError('txtSubestacao'); ok = false; }
+            if (!document.getElementById('txtCheckIn').value) { showError('txtCheckIn'); ok = false; }
+            if (!document.getElementById('txtCheckOut').value) { showError('txtCheckOut'); ok = false; }
+            else if (document.getElementById('txtCheckIn').value && document.getElementById('txtCheckOut').value <= document.getElementById('txtCheckIn').value) { showError('txtCheckOut'); ok = false; }
+        } else {
+            if (!document.getElementById('txtOS').value.trim()) { showError('txtOS'); ok = false; }
+            if (!document.getElementById('txtMotivo').value.trim()) { showError('txtMotivo'); ok = false; }
+        }
+
+        return ok;
+    }
+
+    /* =================================================================
+       5. SUBMIT — TIMESTAMP + POWER AUTOMATE
+       ================================================================= */
+    async function submitForm(event) {
+        event.preventDefault();
+        if (!validateForm()) {
+            const first = document.querySelector('.input-error');
+            if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        // Captura TIMESTAMP (DD/MM/AAAA HH:MM:SS)
+        const now = new Date();
+        const ts = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+
+        const btn = document.getElementById('btnSubmitForm');
+        const sp = document.getElementById('submitSpinner');
+        const txt = document.getElementById('btnSubmitText');
+        btn.disabled = true; sp.style.display = 'inline-block'; txt.textContent = 'Enviando...';
+
+        const formData = {
+            Fluxo: activeFlow === 'hospedagem' ? 'Solicitação de Hospedagem' : 'Pedido de Cancelamento',
+            NomeColaborador: document.getElementById('txtNome').value.trim(),
+            Telefone: document.getElementById('txtTelefone').value.trim(),
+            CoordenadorSupervisor: document.getElementById('txtCoordenador').value.trim(),
+            Regional: document.getElementById('txtRegional').value.trim(),
+            DataHoraEnvio: ts,
+            Status: 'Aguardando Cotação'
+        };
+
+        if (activeFlow === 'hospedagem') {
+            formData.Cidade = document.getElementById('txtCidade').value.trim();
+            formData.Subestacao = document.getElementById('txtSubestacao').value.trim();
+            formData.CheckIn = document.getElementById('txtCheckIn').value;
+            formData.CheckOut = document.getElementById('txtCheckOut').value;
+            formData.Observacao = document.getElementById('txtObs').value.trim();
+        } else {
+            formData.OrdemServico = document.getElementById('txtOS').value.trim();
+            formData.MotivoCancelamento = document.getElementById('txtMotivo').value.trim();
+        }
+
+        // Grava localmente
+        const subs = JSON.parse(localStorage.getItem('sgs_submissions')) || [];
+        subs.push(formData);
+        localStorage.setItem('sgs_submissions', JSON.stringify(subs));
+
+        const webhookUrl = localStorage.getItem('sgs_webhook_url');
+
+        if (!webhookUrl) {
+            setTimeout(() => {
+                btn.disabled = false; sp.style.display = 'none';
+                txt.textContent = activeFlow === 'hospedagem' ? 'Enviar Solicitação' : 'Solicitar Cancelamento';
+                document.getElementById('successTitle').textContent = 'Enviado para Simulação';
+                document.getElementById('successMessage').innerHTML = `Solicitação processada localmente!<br><span style="font-weight:700;">Timestamp:</span> ${ts}<br><span style="color:var(--sgs-orange);font-weight:600;font-size:0.85rem;">Configure uma URL de Webhook no Painel ADM para enviar ao Power Automate.</span>`;
+                openModal('modalSuccess');
+                resetForm();
+            }, 1200);
+            return;
+        }
+
+        try {
+            const res = await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
+            if (res.ok) {
+                document.getElementById('successTitle').textContent = 'Solicitação Enviada!';
+                document.getElementById('successMessage').innerHTML = `Formulário enviado ao Power Automate!<br><span style="font-weight:700;">Timestamp:</span> ${ts}`;
+                openModal('modalSuccess');
+                resetForm();
+            } else { alert('Falha na comunicação. Status: ' + res.status); }
+        } catch (err) {
+            console.error('Erro:', err);
+            alert('Erro de rede ao enviar. Verifique a URL do Webhook.');
+        } finally {
+            btn.disabled = false; sp.style.display = 'none';
+            txt.textContent = activeFlow === 'hospedagem' ? 'Enviar Solicitação' : 'Solicitar Cancelamento';
+        }
+    }
+
+    function resetForm() {
+        ['txtNome','txtTelefone','txtCoordenador','txtRegional','txtCidade','txtSubestacao','txtCheckIn','txtCheckOut','txtObs','txtOS','txtMotivo'].forEach(id => document.getElementById(id).value = '');
+        clearFormErrors();
+    }
+
+    /* =================================================================
+       6. MODAIS & AUTENTICAÇÃO
+       ================================================================= */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+        if (id === 'modalPassword') { document.getElementById('txtPanelPassword').value = ''; hideError('txtPanelPassword'); }
+    }
+
+    function openPasswordModal(target) {
+        passwordTarget = target;
+        const title = document.getElementById('passwordModalTitle');
+        const labels = { coordinator: 'Painel do Coordenador', backoffice: 'Painel Backoffice', admin: 'Painel Administrativo' };
+        title.innerHTML = `<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--sgs-orange);"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg> Acesso — ${labels[target]}`;
+        openModal('modalPassword');
+        setTimeout(() => document.getElementById('txtPanelPassword').focus(), 100);
+    }
+
+    function verifyPanelPassword() {
+        const pw = document.getElementById('txtPanelPassword').value;
+        const passwords = { coordinator: 'SGS@coordenador2026', backoffice: 'RGG@2026', admin: 'Guilhermeadm@2829' };
+
+        if (pw === passwords[passwordTarget]) {
+            closeModal('modalPassword');
+            if (passwordTarget === 'coordinator') openCoordPanel();
+            else if (passwordTarget === 'backoffice') openBackofficePanel();
+            else openAdminPanel();
+        } else {
+            showError('txtPanelPassword', `Senha incorreta para o ${passwordTarget === 'coordinator' ? 'Painel do Coordenador' : passwordTarget === 'backoffice' ? 'Painel Backoffice' : 'Painel Administrativo'}.`);
+        }
+    }
+
+    function togglePasswordVisibility(id) {
+        const inp = document.getElementById(id);
+        const btn = inp.parentElement.querySelector('.password-toggle-btn');
+        const openEye = btn.querySelector('.eye-open');
+        const closedEye = btn.querySelector('.eye-closed');
+
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            openEye.classList.remove('hidden');
+            closedEye.classList.add('hidden');
+        } else {
+            inp.type = 'password';
+            openEye.classList.add('hidden');
+            closedEye.classList.remove('hidden');
+        }
+    }
+
+    /* =================================================================
+       7. HELPERS — FILTRO E RENDERIZAÇÃO DE TABELA
+       ================================================================= */
+    function parseTimestamp(str) {
+        if (!str) return new Date();
+        const parts = str.split(' ')[0].split('/');
+        return new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+    }
+
+    function getStatusBadgeClass(status) {
+        const map = {
+            'Aguardando Cotação': 'aguardando-cotacao',
+            'Aguardando Aprovação': 'aguardando-aprovacao',
+            'Aguardando Emissão': 'aguardando-emissao',
+            'Emitido': 'emitido'
+        };
+        return map[status] || 'aguardando-cotacao';
+    }
+
+    function filterSubmissions(filterSubId, filterStatusId, filterDateIId, filterDateFId) {
+        const subs = JSON.parse(localStorage.getItem('sgs_submissions')) || [];
+        const fSub = document.getElementById(filterSubId).value.toUpperCase().trim();
+        const fStatus = document.getElementById(filterStatusId).value;
+        const fDI = document.getElementById(filterDateIId).value;
+        const fDF = document.getElementById(filterDateFId).value;
+        const dateI = fDI ? new Date(fDI + 'T00:00:00') : null;
+        const dateF = fDF ? new Date(fDF + 'T23:59:59') : null;
+
+        return subs.filter(s => {
+            if (fSub && !(s.Subestacao || '').toUpperCase().includes(fSub)) return false;
+            if (fStatus !== 'TODOS' && s.Status !== fStatus) return false;
+            if (s.DataHoraEnvio) {
+                const d = parseTimestamp(s.DataHoraEnvio);
+                if (dateI && d < dateI) return false;
+                if (dateF && d > dateF) return false;
+            }
+            return true;
+        }).sort((a, b) => parseTimestamp(b.DataHoraEnvio) - parseTimestamp(a.DataHoraEnvio));
+    }
+
+    function buildBaseRow(sub) {
+        // Retorna array de TDs (sem status)
+        const tds = [];
+
+        // Data Envio
+        const td1 = document.createElement('td');
+        td1.textContent = sub.DataHoraEnvio || '-';
+        td1.style.whiteSpace = 'nowrap';
+        tds.push(td1);
+
+        // Colaborador
+        const td2 = document.createElement('td');
+        td2.textContent = sub.NomeColaborador;
+        tds.push(td2);
+
+        // Fluxo
+        const td3 = document.createElement('td');
+        td3.textContent = sub.Fluxo;
+        td3.style.fontSize = '0.82rem';
+        tds.push(td3);
+
+        // Coordenador
+        const td4 = document.createElement('td');
+        td4.textContent = sub.CoordenadorSupervisor;
+        tds.push(td4);
+
+        // Regional
+        const td5 = document.createElement('td');
+        td5.textContent = sub.Regional;
+        tds.push(td5);
+
+        // Destino / OS
+        const td6 = document.createElement('td');
+        if (sub.Fluxo === 'Solicitação de Hospedagem') {
+            td6.innerHTML = `<strong>${sub.Cidade || ''}</strong><br><small style="color:var(--sgs-orange);font-weight:700;">${sub.Subestacao || ''}</small>`;
+        } else {
+            td6.innerHTML = `<strong style="color:var(--sgs-error);">${sub.OrdemServico || '-'}</strong>`;
+        }
+        tds.push(td6);
+
+        // Detalhes
+        const td7 = document.createElement('td');
+        if (sub.Fluxo === 'Solicitação de Hospedagem') {
+            td7.innerHTML = `<small><strong>In:</strong> ${sub.CheckIn || ''} | <strong>Out:</strong> ${sub.CheckOut || ''}<br><strong>Obs:</strong> ${sub.Observacao || 'Nenhuma'}</small>`;
+        } else {
+            td7.innerHTML = `<small><strong>Motivo:</strong> ${sub.MotivoCancelamento || ''}</small>`;
+        }
+        tds.push(td7);
+
+        return tds;
+    }
+
+    /* =================================================================
+       8. PAINEL COORDENADOR (SOMENTE LEITURA)
+       ================================================================= */
+    function openCoordPanel() {
+        openModal('modalCoordinator');
+        ['filterCoordSub','filterCoordStatus','filterCoordDateI','filterCoordDateF'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.tagName === 'SELECT') el.value = 'TODOS'; else el.value = '';
+        });
+        renderCoordPanel();
+    }
+
+    function renderCoordPanel() {
+        filteredListCoord = filterSubmissions('filterCoordSub','filterCoordStatus','filterCoordDateI','filterCoordDateF');
+        const tbody = document.getElementById('tableCoord').querySelector('tbody');
+        tbody.innerHTML = '';
+
+        if (!filteredListCoord.length) {
+            const tr = document.createElement('tr'); tr.className = 'empty-row';
+            tr.innerHTML = '<td colspan="8">Nenhuma solicitação encontrada para os filtros ativos.</td>';
+            tbody.appendChild(tr); return;
+        }
+
+        filteredListCoord.forEach(sub => {
+            const tr = document.createElement('tr');
+            buildBaseRow(sub).forEach(td => tr.appendChild(td));
+
+            // Status badge (somente leitura)
+            const tdStatus = document.createElement('td');
+            const badge = document.createElement('span');
+            badge.className = `status-badge ${getStatusBadgeClass(sub.Status)}`;
+            badge.textContent = sub.Status || 'Aguardando Cotação';
+            tdStatus.appendChild(badge);
+            tr.appendChild(tdStatus);
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    /* =================================================================
+       9. PAINEL BACKOFFICE (EDIÇÃO DE STATUS)
+       ================================================================= */
+    function openBackofficePanel() {
+        openModal('modalBackoffice');
+        ['filterBOSub','filterBOStatus','filterBODateI','filterBODateF'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.tagName === 'SELECT') el.value = 'TODOS'; else el.value = '';
+        });
+        renderBackofficePanel();
+    }
+
+    function renderBackofficePanel() {
+        filteredListBO = filterSubmissions('filterBOSub','filterBOStatus','filterBODateI','filterBODateF');
+        const tbody = document.getElementById('tableBackoffice').querySelector('tbody');
+        tbody.innerHTML = '';
+
+        if (!filteredListBO.length) {
+            const tr = document.createElement('tr'); tr.className = 'empty-row';
+            tr.innerHTML = '<td colspan="9">Nenhuma solicitação encontrada para os filtros ativos.</td>';
+            tbody.appendChild(tr); return;
+        }
+
+        filteredListBO.forEach(sub => {
+            const tr = document.createElement('tr');
+            buildBaseRow(sub).forEach(td => tr.appendChild(td));
+
+            // Seletor de status (EDIÇÃO permitida)
+            const tdAction = document.createElement('td');
+            tdAction.style.textAlign = 'center';
+            const sel = document.createElement('select');
+            sel.className = 'status-select';
+            OFFICIAL_STATUSES.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s; opt.textContent = s;
+                if (sub.Status === s) opt.selected = true;
+                sel.appendChild(opt);
+            });
+            sel.onchange = () => changeStatus(sub.DataHoraEnvio, sub.NomeColaborador, sel.value);
+            tdAction.appendChild(sel);
+            tr.appendChild(tdAction);
+
+            // Badge visual
+            const tdBadge = document.createElement('td');
+            const badge = document.createElement('span');
+            badge.className = `status-badge ${getStatusBadgeClass(sub.Status)}`;
+            badge.textContent = sub.Status || 'Aguardando Cotação';
+            tdBadge.appendChild(badge);
+            tr.appendChild(tdBadge);
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    function changeStatus(timestamp, nome, newStatus) {
+        const subs = JSON.parse(localStorage.getItem('sgs_submissions')) || [];
+        const idx = subs.findIndex(s => s.DataHoraEnvio === timestamp && s.NomeColaborador === nome);
+        if (idx !== -1) {
+            subs[idx].Status = newStatus;
+            localStorage.setItem('sgs_submissions', JSON.stringify(subs));
+            renderBackofficePanel();
+        }
+    }
+
+    /* =================================================================
+       10. EXPORTAÇÃO CSV
+       ================================================================= */
+    function exportCSV(panel) {
+        const list = panel === 'coord' ? filteredListCoord : filteredListBO;
+        if (!list.length) { alert('Não há dados para exportar.'); return; }
+
+        let csv = 'data:text/csv;charset=utf-8,\uFEFF';
+        csv += 'Data Envio;Colaborador;Telefone;Fluxo;Coordenador;Regional;Destino/OS;Detalhes;Status\r\n';
+
+        list.forEach(s => {
+            const dest = s.Fluxo === 'Solicitação de Hospedagem' ? `${s.Cidade} - ${s.Subestacao}` : (s.OrdemServico || '');
+            const det = s.Fluxo === 'Solicitação de Hospedagem'
+                ? `In: ${s.CheckIn} | Out: ${s.CheckOut} | Obs: ${s.Observacao || 'Nenhuma'}`
+                : `Motivo: ${s.MotivoCancelamento || ''}`;
+
+            csv += [
+                s.DataHoraEnvio || '', s.NomeColaborador, s.Telefone, s.Fluxo,
+                s.CoordenadorSupervisor, s.Regional, dest, det.replace(/;/g, ','), s.Status || 'Aguardando Cotação'
+            ].map(v => `"${v}"`).join(';') + '\r\n';
+        });
+
+        const link = document.createElement('a');
+        link.setAttribute('href', encodeURI(csv));
+        link.setAttribute('download', `relatorio_sgs_${new Date().toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    /* =================================================================
+       11. PAINEL ADMINISTRATIVO (CRUD GENÉRICO + WEBHOOK)
+       ================================================================= */
+    function openAdminPanel() {
+        openModal('modalAdmin');
+        renderCRUD('sgs_colaboradores', 'tableColaboradores');
+        renderCRUD('sgs_coordenadores', 'tableCoordenadores');
+        renderCRUD('sgs_regionais', 'tableRegionais');
+    }
+
+    function switchAdminTab(tabId, btn) {
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.adm-tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // CRUD Genérico
+    function renderCRUD(storageKey, tableId) {
+        const tbody = document.getElementById(tableId).querySelector('tbody');
+        tbody.innerHTML = '';
+        const data = JSON.parse(localStorage.getItem(storageKey)) || [];
+        data.sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+
+        data.forEach(nome => {
+            const tr = document.createElement('tr');
+            const td1 = document.createElement('td');
+            td1.textContent = nome;
+            tr.appendChild(td1);
+
+            const td2 = document.createElement('td');
+            td2.style.textAlign = 'center';
+            const btnDel = document.createElement('button');
+            btnDel.className = 'btn-delete';
+            btnDel.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+            btnDel.onclick = () => removeItem(storageKey, nome, tableId);
+            td2.appendChild(btnDel);
+            tr.appendChild(td2);
+            tbody.appendChild(tr);
+        });
+
+        // Atualiza comboboxes
+        if (storageKey === 'sgs_colaboradores' && comboNomeInstance) comboNomeInstance.refresh();
+        if (storageKey === 'sgs_coordenadores' && comboCoordenadorInstance) comboCoordenadorInstance.refresh();
+        if (storageKey === 'sgs_regionais' && comboRegionalInstance) comboRegionalInstance.refresh();
+    }
+
+    function addItem(storageKey, inputId, tableId) {
+        const input = document.getElementById(inputId);
+        const nome = input.value.trim();
+        if (!nome) return;
+        const data = JSON.parse(localStorage.getItem(storageKey)) || [];
+        if (data.some(c => c.toLowerCase() === nome.toLowerCase())) { alert('Item já cadastrado.'); return; }
+        data.push(nome);
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        input.value = '';
+        renderCRUD(storageKey, tableId);
+    }
+
+    function removeItem(storageKey, nome, tableId) {
+        if (!confirm(`Remover "${nome}"?`)) return;
+        let data = JSON.parse(localStorage.getItem(storageKey)) || [];
+        data = data.filter(c => c !== nome);
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        renderCRUD(storageKey, tableId);
+    }
+
+    function saveWebhookUrl() {
+        const url = document.getElementById('txtWebhookUrl').value.trim();
+        if (url && !url.startsWith('http')) { alert('Informe uma URL válida.'); return; }
+        localStorage.setItem('sgs_webhook_url', url);
+        alert('URL de Webhook atualizada com sucesso!');
+    }
+
+    </script>
+</body>
+</html>
